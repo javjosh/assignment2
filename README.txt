@@ -31,8 +31,7 @@ Do above steps from any terminal that you will use
 Build container:
 -----------------
 
-# TODO : Requirement 1
-docker build -t jtr3264-assignment2:latest .
+docker build -t jtr3264-assignment4:latest .
 
 
 Deploy application to Minikube:
@@ -56,17 +55,26 @@ Try app endpoints:
             $URL=<output from previous command>
         Option 2:
             Terminal 1:
-                kubectl port-forward service/greetings 8080:80
+                kubectl port-forward service/greetings 8081:80
             Terminal 2:
-                URL="http://localhost:8080"
+                URL="http://localhost:8081"
         
             On Windows+Powershell, set the variable like this:
-            $URL = "http://localhost:8080"
+            $URL = "http://localhost:8081"
 
     curl $URL
     curl $URL/greetings
     curl $URL/listcontents
     curl $URL/getk8sobjects
+
+
+Run Prometheus:
+---------------
+Set the target in prometheus.yml to the output of minikube ip with port 32767.
+
+docker run -d --name prometheus --network minikube -p 9090:9090 -v ./prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+
+Open http://localhost:9090 and query custom_request_count_total after hitting the application endpoints.
 
 
 See Kubernetes resources:

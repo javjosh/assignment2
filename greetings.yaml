@@ -5,7 +5,7 @@ metadata:
   labels:
     app: greetings
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: greetings
@@ -20,8 +20,8 @@ spec:
           configMap:
             name: greetings-config
       containers:
-        - name: assignment2
-          image: "jtr3264-assignment2:latest"
+        - name: assignment4
+          image: "jtr3264-assignment4:latest"
           imagePullPolicy: IfNotPresent
           env:
             - name: GREETING
@@ -62,6 +62,7 @@ data:
     build.sh
     requirements.txt
     greetings.yaml
+    prometheus.yml
     README.txt
 ---
 apiVersion: v1
